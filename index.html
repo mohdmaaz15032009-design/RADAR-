@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Double Radar</title>
+<style>body{background:#000;color:#0f0;text-align:center;font-family:sans-serif}canvas{background:#001100;border:2px solid #0f0;border-radius:50%}input{padding:10px;width:80%;margin:10px}button{padding:10px 20px;background:#0f0;border:none;font-weight:bold}</style>
+</head><body>
+<h2>🛰️ MAAZ DOUBLE RADAR</h2>
+<canvas id="c" width="360" height="360"></canvas><br>
+<input id="data" placeholder="Yahan paste kar: 45,20,150."><br>
+<button onclick="draw()">DRAW RADAR</button>
+<p id="txt">Angle: - | D1: - | D2: -</p>
+<script>
+function draw(){
+let v=document.getElementById('data').value.split(',');
+let a=parseInt(v[0]),d1=parseInt(v[1]),d2=parseInt(v[2]);
+document.getElementById('txt').innerText='Angle: '+a+' | D1: '+d1+'cm | D2: '+d2+'cm';
+let cv=document.getElementById('c'),ctx=cv.getContext('2d');
+ctx.clearRect(0,0,360,360);ctx.strokeStyle='#0f0';
+for(let r=1;r<=3;r++){ctx.beginPath();ctx.arc(180,360,r*55,Math.PI,0);ctx.stroke();}
+let rad=(180-a)*Math.PI/180;
+let x=180+Math.cos(rad)*d1*1.6, y=360-Math.sin(rad)*d1*1.6;
+ctx.strokeStyle='#0f0';ctx.beginPath();ctx.moveTo(180,360);ctx.lineTo(180+Math.cos(rad)*170,360-Math.sin(rad)*170);ctx.stroke();
+if(d1<100){ctx.fillStyle='red';ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fill();}
+let x2=180+Math.cos(rad)*d2*1.6, y2=360-Math.sin(rad)*d2*1.6;
+if(d2<100){ctx.fillStyle='yellow';ctx.beginPath();ctx.arc(x2,y2,10,0,7);ctx.fill();}
+}
+</script></body></html>
